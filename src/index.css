@@ -1,11 +1,18 @@
 :root {
-  --primary-color-tint: #cbadff;
-  --primary-color: #6004ff;
-  --primary-color-hover: #4000af;
-  --primary-color-shade: #44325a;
-  --secondary-color-tint: #ffcda6;
-  --secondary-color: #ff7104;
-  --secondary-color-hover: #c35500;
+  --color-black: #141414;
+  --color-black-hover: #2c2c2c;
+  --color-white: #fafafa;
+  --color-gray: #6b6b6b;
+  --color-gray-light: #e5e5e5;
+
+  --app-primary-color: var(--color-black);
+  --app-primary-color-hover: var(--color-black-hover);
+  --app-primary-color-tint: var(--color-gray-light);
+  --app-primary-color-shade: var(--color-gray);
+
+  --app-accent-color: #8a51da;
+  --app-accent-color-tint: #a47eda;
+  --app-accent-color-hover: rgb(105, 23, 204);
 }
 
 body {

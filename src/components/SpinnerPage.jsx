@@ -4,7 +4,7 @@ const SpinnerPage = () => {
     <div className="spinner-page">
       <i
         className="pi pi-spinner pi-spin"
-        style={{ fontSize: "5rem", color: "rgb(96, 4, 255)" }}
+        style={{ fontSize: "5rem", color: "#8a51da" }}
       ></i>
     </div>
   );

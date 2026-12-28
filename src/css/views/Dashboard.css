@@ -46,13 +46,13 @@
 }
 
 .profile .edit-icon {
-  color: #0856ff;
+  color: var(--app-accent-color);
   cursor: pointer;
   transition: all 0.25s;
 }
 
 .profile .edit-icon:hover {
-  color: #0134a3;
+  color: var(--app-accent-color-hover);
 }
 
 .profile .rating {

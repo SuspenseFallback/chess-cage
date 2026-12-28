@@ -8,10 +8,12 @@ import themes from "../helpers/exportThemes.js";
 const PuzzleTrainerPanel = ({
   getNewPuzzle,
   puzzle_end,
+  wrong,
   theme,
   set_theme,
   start,
   retry,
+  show_solution_squares,
 }) => {
   const user = UseAuth();
 
@@ -76,18 +78,17 @@ const PuzzleTrainerPanel = ({
         />
       </div>
       {/* The button group */}
-      <div className="button-group">
+      <div className="puzzle-actions">
         <button
           className="btn-block btn-secondary"
-          disabled={!puzzle_end}
-          style={{ width: "100%", marginTop: "3%" }}
+          disabled={!wrong}
+          onClick={show_solution_squares}
         >
           Show solution
         </button>
         <button
-          className="btn-block btn-danger"
+          className="btn-block btn-secondary"
           disabled={!puzzle_end}
-          style={{ marginTop: "3%" }}
           onClick={retry}
         >
           Retry
@@ -95,7 +96,6 @@ const PuzzleTrainerPanel = ({
         <button
           className="btn-block"
           disabled={start && !puzzle_end}
-          style={{ marginTop: "3%" }}
           onClick={getNewPuzzle}
         >
           {start ? "Next" : "Start"}

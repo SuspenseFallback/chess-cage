@@ -1,149 +1,96 @@
+.btn-block,
+.btn,
+.btn-flex,
+.btn-flex-login {
+  padding: 12px;
+  border: 1px solid var(--app-primary-color);
+  border-radius: 2px;
+  background-color: var(--app-primary-color);
+  color: var(--color-white);
+  font-family: "Nunito Sans";
+  cursor: pointer;
+  transition: 0.2s;
+}
+
 .btn-block {
   display: inline-block;
-  padding: 12px;
-  transition: 0.25s;
-  border-radius: 5px;
-  color: #fff;
-  background-color: var(--primary-color);
-  font-family: "Nunito Sans";
   width: 100%;
-  cursor: pointer;
-  border: 0;
+}
+
+.btn {
+  font-size: 16px;
+  margin-right: 2%;
+}
+
+.btn-flex,
+.btn-flex-login {
+  position: absolute;
+  bottom: 5%;
+  width: 40%;
+  margin-left: 5%;
+  font-size: 16px;
+  text-align: center;
+}
+
+.btn-flex-login {
+  right: 5%;
+}
+
+.btn-block:hover,
+.btn:hover,
+.btn-flex:hover,
+.btn-flex-login:hover {
+  background-color: var(--app-primary-color-hover);
+}
+
+.btn-danger {
+  background-color: #c62828;
+  border-color: #c62828;
+}
+
+.btn-danger:hover {
+  background-color: #a81f1f;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--app-primary-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--app-primary-color-tint);
 }
 
 .btn-block:disabled,
 .btn:disabled,
 .btn-flex:disabled,
 .btn-flex-login:disabled {
-  background-color: var(--primary-color-tint);
-}
-
-.btn-block:disabled:hover,
-.btn:disabled:hover,
-.btn-flex:disabled:hover,
-.btn-flex-login:disabled:hover {
-  background-color: var(--primary-color-tint);
-}
-
-.btn {
-  padding: 12px;
-  background-color: var(--primary-color);
-  border-radius: 5px;
-  border: none;
-  color: #fff;
-  font-family: "Nunito Sans";
-  font-size: 16px;
-  text-align: left;
-  cursor: pointer;
-  transition: 0.25s;
-  margin-right: 2%;
-}
-
-.btn-flex {
-  width: 40%;
-  margin-left: 5%;
-  position: absolute;
-  bottom: 5%;
-  padding: 12px;
-  background-color: var(--primary-color);
-  border-radius: 5px;
-  border: none;
-  color: #fff;
-  font-family: "Nunito Sans";
-  font-size: 16px;
-  text-align: left;
-  cursor: pointer;
-  transition: 0.25s;
-  text-align: center;
-}
-
-.btn-flex-login {
-  width: 40%;
-  margin-left: 5%;
-  position: absolute;
-  bottom: 5%;
-  right: 5%;
-  padding: 12px;
-  background-color: var(--primary-color);
-  border-radius: 5px;
-  border: none;
-  color: #fff;
-  font-family: "Nunito Sans";
-  font-size: 16px;
-  text-align: left;
-  cursor: pointer;
-  transition: 0.25s;
-  text-align: center;
-}
-
-.btn-block:hover,
-.btn-flex:hover,
-.btn-flex-login:hover {
-  background-color: var(--primary-color-hover);
-}
-
-.btn-danger {
-  background-color: #ff0000 !important;
-  color: #fff !important;
-}
-
-.btn-danger:disabled {
-  background-color: #ffadad !important;
-  color: #fff !important;
-}
-
-.btn-danger:hover {
-  background-color: #b30202cb;
-}
-
-.btn-secondary {
-  background-color: #848484 !important;
-  color: #fff !important;
-}
-
-.btn-secondary:disabled {
-  background-color: #c7c7c7 !important;
-  color: #fff !important;
-}
-
-.btn-secondary:hover {
-  background-color: #353535cb;
+  background-color: var(--app-primary-color-tint);
+  border-color: var(--app-primary-color-tint);
+  color: var(--color-gray);
+  cursor: not-allowed;
 }
 
 .button-group {
   display: flex;
   flex-direction: row;
-  border-radius: 5px;
-  height: 60%;
-  border: 0.5px solid #0346ff;
 }
 
 .button-group .button {
   display: flex;
   align-items: center;
   padding: 8px 12px;
-  background-color: #dbf1ff;
-  border: 0.5px solid #0346ff;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-light);
   cursor: pointer;
-  transition: all 0.25s;
+  transition: 0.2s;
 }
 
 .button-group .button:hover {
-  background-color: #8ea8ff;
-}
-
-.button-group .button:nth-child(1) {
-  border-radius: 5px 0 0 5px;
-}
-
-.button-group .button:nth-child(5) {
-  border-radius: 0 5px 5px 0;
+  background-color: var(--app-primary-color-tint);
 }
 
 .button-group .button.active {
-  background-color: #7696ff;
-}
-
-.button-group .button.active:hover {
-  background-color: #4f78ff;
+  background-color: var(--app-primary-color);
+  color: var(--color-white);
 }

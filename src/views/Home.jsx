@@ -6,6 +6,24 @@ import Animation from "../components/Animation";
 import { getSession } from "../supabase/supabase";
 import { useNavigate } from "react-router-dom";
 
+const FEATURES = [
+  {
+    icon: "pi pi-ban",
+    title: "Completely free",
+    body: "All of our products are 100% free and anyone can use them.",
+  },
+  {
+    icon: "pi pi-bookmark",
+    title: "Tutorials on how to play chess",
+    body: "We offer hundreds of lessons ranging from the basics of chess to advanced tactics.",
+  },
+  {
+    icon: "pi pi-users",
+    title: "Play with friends",
+    body: "Play with all your friends and share your games with others!",
+  },
+];
+
 const Home = () => {
   const navigate = useNavigate();
 
@@ -18,97 +36,58 @@ const Home = () => {
       if (err) console.error(err);
 
       if (data.session) {
-        navigate("/dashboard");
+        navigate("dashboard");
       }
     });
-  }, []);
-
-  useEffect(() => {
-    window.onresize = () => {
-      document.querySelector(".board-container").style.top =
-        window.innerHeight / 2;
-    };
-  }, []);
+  }, [navigate]);
 
   return (
-    <main>
-      <div className="page-1">
-        <div className="box-left">
-          <div className="title-container">
-            <h1 className="title bold">
-              Learn and play chess <span className="emp">for free.</span>
-            </h1>
-            <p className="subtitle">Sign up to play your first game.</p>
-            <div className="btn-container">
-              <button className="btn" onClick={() => navigate("/signup")}>
-                Sign up
-              </button>
-              <button className="btn" onClick={() => navigate("/login")}>
-                Log in
-              </button>
-              <br />
-            </div>
-            <i className="pi pi-angle-down scroll-down"></i>
+    <main className="home">
+      <section className="hero">
+        <div className="hero-text">
+          <h1 className="hero-title">
+            Learn and play chess <span className="emp">for free.</span>
+          </h1>
+          <p className="hero-subtitle">Sign up to play your first game.</p>
+          <div className="hero-actions">
+            <button
+              className="btn btn-primary"
+              onClick={() => navigate("signup")}
+            >
+              Sign up
+            </button>
+            <button
+              className="btn btn-secondary"
+              onClick={() => navigate("login")}
+            >
+              Log in
+            </button>
           </div>
         </div>
-        <div className="box-right">
-          <div className="board-container">
-            <Animation />
-          </div>
+        <div className="hero-board">
+          <Animation />
         </div>
-      </div>
-      <div className="page-2">
-        <div className="surface-0 text-center cards">
-          <div className="grid">
-            <div className="col-12 md:col-4 mb-4 px-5">
-              <span
-                className="p-3 shadow-2 mb-3 inline-block"
-                style={{ borderRadius: "10px" }}
-              >
-                <i className="pi pi-ban text-4xl text-purple-500"></i>
+      </section>
+
+      <section className="features">
+        <div className="features-grid">
+          {FEATURES.map((feature) => (
+            <div className="feature-card" key={feature.title}>
+              <span className="feature-icon">
+                <i className={feature.icon}></i>
               </span>
-              <div className="text-900 text-xl mb-3 font-medium">
-                Completely free
-              </div>
-              <span className="text-700 line-height-3">
-                All of our products are 100% free and anyone can use them.
-              </span>
+              <div className="feature-title">{feature.title}</div>
+              <span className="feature-body">{feature.body}</span>
             </div>
-            <div className="col-12 md:col-4 mb-4 px-5">
-              <span
-                className="p-3 shadow-2 mb-3 inline-block"
-                style={{ borderRadius: "10px" }}
-              >
-                <i className="pi pi-bookmark text-4xl text-purple-500"></i>
-              </span>
-              <div className="text-900 text-xl mb-3 font-medium">
-                Tutorials on how to play chess
-              </div>
-              <span className="text-700 line-height-3">
-                We offer hundreds of lessons ranging from the basics of chess to
-                advanced tactics.
-              </span>
-            </div>
-            <div className="col-12 md:col-4 mb-4 px-5">
-              <span
-                className="p-3 shadow-2 mb-3 inline-block"
-                style={{ borderRadius: "10px" }}
-              >
-                <i className="pi pi-users text-4xl text-purple-500"></i>
-              </span>
-              <div className="text-900 text-xl mb-3 font-medium">
-                Play with friends
-              </div>
-              <span className="text-700 line-height-3">
-                Play with all your friends and share your games with others!
-              </span>
-            </div>
-          </div>
-          <h1 className="left-side">All-in-1 solution</h1>
-          <h1 className="emp right-side">to play chess</h1>
+          ))}
         </div>
-      </div>
-      <div className="page-3"></div>
+      </section>
+
+      <section className="closing">
+        <h2 className="closing-title">
+          All-in-1 solution <span className="emp">to play chess</span>
+        </h2>
+      </section>
     </main>
   );
 };

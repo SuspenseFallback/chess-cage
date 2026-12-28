@@ -1,15 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600&display=swap");
 
 .nav {
-  display: inline;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   background-color: #fff;
   width: 100vw;
   height: 8vh;
-  border-bottom: 1px solid rgb(128, 127, 127);
+  /* border-bottom: 1px solid rgb(128, 127, 127); */
   position: fixed;
   top: 0;
   z-index: 1000;
-  vertical-align: middle;
+  box-sizing: border-box;
+  padding: 0 5%;
 }
 
 .nav-items {
@@ -24,7 +27,7 @@
   display: block;
   padding: 12px;
   transition: all 0.25s;
-  border-radius: 5px;
+  border-radius: 2px;
   margin-right: 12px;
   cursor: pointer;
 }
@@ -37,12 +40,12 @@
   display: inline;
   padding: 12px;
   transition: 0.25s;
-  border-radius: 5px;
-  background-color: var(--primary-color);
+  border-radius: 2px;
+  background-color: var(--app-primary-color);
 }
 
 .nav .nav-items .nav-item.nav-button:hover {
-  background-color: var(--primary-color-hover);
+  background-color: var(--app-primary-color-hover);
 }
 
 .nav .nav-items .nav-item.nav-button .nav-link {
@@ -56,13 +59,11 @@
 }
 
 .nav .nav-logo {
-  display: inline;
-  color: rgb(96, 4, 255);
+  color: var(--app-primary-color);
   font-family: "Nunito Sans";
   font-weight: 600;
   font-size: 20px;
-  position: absolute;
-  left: 5%;
+  margin: 0;
 }
 
 .spinner-page {

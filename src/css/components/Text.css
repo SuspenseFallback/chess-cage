@@ -24,7 +24,7 @@ div {
 }
 
 .emp {
-  color: rgb(135, 43, 255);
+  color: var(--app-accent-color);
 }
 
 .align-right {

@@ -1,3 +1,4 @@
+import "../css/views/Lesson.css";
 import "../css/views/Lessons.css";
 
 import Board from "../components/Board";
