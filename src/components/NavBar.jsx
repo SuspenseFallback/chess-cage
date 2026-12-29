@@ -192,14 +192,12 @@ const Navbar = () => {
           </>
           {!isLoggedIn ? (
             <>
-              <div>
-                {" "}
+              <div className={!isResponsiveMenu ? "nav-item" : "nav-long-item"}>
                 <NavLink className="nav-link" to="signup">
                   Sign up
                 </NavLink>
               </div>
-              <div>
-                {" "}
+              <div className={!isResponsiveMenu ? "nav-item" : "nav-long-item"}>
                 <NavLink className="nav-link" to="login">
                   Log in
                 </NavLink>

@@ -1,8 +1,34 @@
+.play-container {
+  padding-top: 8vh;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: auto minmax(280px, 30vw);
+  grid-template-areas:
+    "opp panel"
+    "board panel"
+    "you panel";
+  justify-content: center;
+  align-content: center;
+  column-gap: 4rem;
+  row-gap: 0.75rem;
+  min-height: 92vh;
+}
+
+.game-board-container {
+  grid-area: board;
+}
+
+.game .board {
+  width: min(68vh, 55vw);
+}
+
 .play-box {
-  width: 30vw;
-  position: absolute;
-  right: 5%;
-  top: 16%;
+  grid-area: panel;
+  align-self: center;
   text-align: center;
 }
 
@@ -38,11 +64,11 @@
 }
 
 .circle.active {
-  border: 3px solid var(--primary-color);
+  border: 3px solid var(--app-primary-color);
 }
 
 .circle:hover {
-  border: 2px solid #9455ff;
+  border: 2px solid var(--app-accent-color);
 }
 
 .circle.active:hover {
@@ -53,10 +79,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 42vw;
-  left: 5%;
-  position: absolute;
-  left: 11%;
+}
+
+.player.opp {
+  grid-area: opp;
+}
+
+.player.you {
+  grid-area: you;
 }
 
 .player .name {
@@ -87,6 +117,18 @@
   color: #fff;
 }
 
-.player.you {
-  bottom: 0;
+@media screen and (max-width: 800px) {
+  .game {
+    grid-template-columns: 92vw;
+    grid-template-areas:
+      "opp"
+      "board"
+      "you"
+      "panel";
+    padding-bottom: 2rem;
+  }
+
+  .game .board {
+    width: 92vw;
+  }
 }

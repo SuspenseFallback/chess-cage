@@ -1,11 +1,12 @@
 import { Chess } from "chess.js";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 
 import Board from "./Board";
 
 const Animation = () => {
-  const [game, set_game] = React.useState(new Chess());
+  const [game] = React.useState(() => new Chess());
+  const timer = useRef(null);
   const [position, set_position] = React.useState("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
   const [king_moving, set_king_moving] = React.useState(false);
 
@@ -25,8 +26,8 @@ const Animation = () => {
 
     if (game.moves().includes("K" + king_file + king_rank)) {
       game.move("K" + king_file + king_rank);
-      set_position(king_position);
-      return setTimeout(makeMove, 500);
+      set_position(game.fen());
+      return (timer.current = setTimeout(makeMove, 500));
     }
 
     let winning_king = "";
@@ -60,7 +61,7 @@ const Animation = () => {
     game.move("K" + target_file + target_rank);
     set_position(game.fen());
 
-    setTimeout(makeMove, 500);
+    (timer.current = setTimeout(makeMove, 500));
   }
 
   function shouldKingMove(queen_pos, king_pos) {
@@ -98,7 +99,7 @@ const Animation = () => {
       game.move("Q" + queen_file + queen_rank);
       if (!game.isStalemate()) {
         set_position(game.fen());
-        return setTimeout(makeMove, 500);
+        return (timer.current = setTimeout(makeMove, 500));
       } else {
         game.undo();
       }
@@ -111,7 +112,7 @@ const Animation = () => {
     game.move(possibleMoves[randomIdx]);
     set_position(game.fen());
 
-    setTimeout(makeMove, 500);
+    (timer.current = setTimeout(makeMove, 500));
   }
 
   function canWhiteCheckmate() {
@@ -175,9 +176,9 @@ const Animation = () => {
       }
 
       if (game.isGameOver()) {
-        set_game(new Chess());
+        game.reset();
         set_position("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
-        return setTimeout(makeMove, 2000);
+        return (timer.current = setTimeout(makeMove, 2000));
       }
 
       for (var i = 0; i < possibleMoves.length - 1; i++) {
@@ -205,7 +206,7 @@ const Animation = () => {
         set_position(game.fen());
       }
 
-      setTimeout(makeMove, 500);
+      (timer.current = setTimeout(makeMove, 500));
     } else {
       game.move(checkMateMove);
       set_position(game.fen());
@@ -214,7 +215,9 @@ const Animation = () => {
 
   useEffect(() => {
     set_position(game.fen());
-    setTimeout(makeMove, 500);
+    (timer.current = setTimeout(makeMove, 500));
+    return () => clearTimeout(timer.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

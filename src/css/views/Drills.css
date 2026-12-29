@@ -1,16 +1,22 @@
-.board {
+.drills-board {
+  width: min(70vh, 50vw);
   position: absolute;
-  top: 3%;
+  top: 12.3%;
   left: 8%;
+}
+
+.drills-board .board {
+  width: 100%;
 }
 
 .drills-box {
   position: absolute;
   right: 5%;
   top: 12.3%;
-  background-color: rgb(184, 222, 255);
+  background-color: #fff;
   height: 87%;
-  border-radius: 10px;
+  border-radius: 4px;
+  border: 1px solid var(--color-gray-light);
   width: 30vw;
   max-width: 30vw;
 }
@@ -20,7 +26,7 @@
   text-align: center;
   font-family: "Avenir";
   font-size: 20px;
-  background-color: rgb(99, 182, 255);
+  background-color: var(--app-primary-color);
   padding-top: 10px;
   padding-bottom: 10px;
   margin-top: -2%;
@@ -46,12 +52,12 @@
   bottom: 6%;
   width: 40%;
   padding: 12px;
-  background-color: rgb(255, 147, 5);
+  background-color: var(--app-primary-color);
   font-family: "Avenir";
   font-size: 16px;
   color: white;
   z-index: 2;
-  border: 1px solid rgb(255, 123, 0);
+  border: 1px solid var(--app-primary-color);
   border-radius: 5px;
   cursor: pointer;
   transition: 0.25s;
@@ -66,7 +72,7 @@
 }
 
 .drills-box .btn:hover {
-  background-color: rgb(255, 123, 0);
+  background-color: var(--app-primary-color-hover);
 }
 
 .hint {
@@ -74,8 +80,8 @@
   width: 86%;
   padding: 8px;
   border-radius: 5px;
-  border: 1px solid rgb(0, 168, 84);
-  background-color: rgb(0, 175, 87);
+  border: 1px solid var(--app-primary-color);
+  background-color: var(--app-primary-color);
   font-family: "Avenir";
   font-size: 16px;
   color: white;
@@ -85,13 +91,13 @@
 }
 
 .hint:hover {
-  border: 1px solid rgb(0, 175, 87);
-  background-color: rgb(0, 128, 64);
+  border: 1px solid var(--app-primary-color);
+  background-color: var(--app-primary-color-hover);
 }
 
-.btn:disabled {
-  background-color: #ffcf8f;
-  border: #ffba5f;
+.drills-box .btn:disabled {
+  background-color: var(--app-primary-color-tint);
+  border-color: var(--app-primary-color-tint);
   pointer-events: none;
 }
 

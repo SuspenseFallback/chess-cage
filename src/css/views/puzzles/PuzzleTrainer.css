@@ -21,8 +21,20 @@
 
 .puzzle-box {
   position: relative;
+  box-sizing: border-box;
   width: 26vw;
-  height: 65vh;
+  min-width: 260px;
+  padding: 1.5rem;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+.puzzle-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
 }
 
 div.user {
@@ -51,4 +63,26 @@ div.user {
   font-family: Avenir;
   font-weight: 500;
   margin-top: 5%;
+}
+
+@media screen and (max-width: 800px) {
+  .page-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 12vh 0 2rem;
+  }
+
+  .puzzle-wrapper .board {
+    width: 92vw;
+  }
+
+  .puzzle-box-wrapper {
+    height: auto;
+  }
+
+  .puzzle-box {
+    width: 92vw;
+  }
 }

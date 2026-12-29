@@ -8,9 +8,13 @@
   width: 19vw !important;
 }
 
-.game .board,
 .puzzle-wrapper .board,
 .editor .board {
-  margin-top: 8%;
-  margin-left: 3%;
+  width: min(70vh, 55vw);
+}
+
+.editor {
+  display: flex;
+  justify-content: center;
+  padding-top: 12vh;
 }

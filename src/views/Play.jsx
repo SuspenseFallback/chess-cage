@@ -32,7 +32,7 @@ const Play = () => {
   const user = UseAuth();
   const query = useQuery();
 
-  const [game, set_game] = React.useState(new Chess());
+  const [game] = React.useState(() => new Chess());
   const [position, set_position] = useState("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
   const [start, set_start] = useState(false);
   const [game_end, set_game_end] = useState(false);
@@ -56,7 +56,6 @@ const Play = () => {
   const [game_dialog, set_game_dialog] = React.useState(false);
 
   const [playPieceMove] = useSound(piecemove);
-  const firstUpdate = useRef(true);
   const toast = useRef(true);
 
   useEffect(() => {
@@ -64,12 +63,7 @@ const Play = () => {
   }, []);
 
   useEffect(() => {
-    if (firstUpdate.current) {
-      firstUpdate.current = false;
-      return;
-    }
-
-    if (!game_end) {
+    if (game_reason && !game_end) {
       end_game();
     }
   }, [game_reason]);
@@ -169,11 +163,10 @@ const Play = () => {
       });
     });
     socket.on("takeback accept", () => {
-      safeGameMutate((game) => {
-        game.undo();
-        set_position(game.fen());
-      });
-      set_turn(!turn);
+      game.undo();
+      set_position(game.fen());
+      set_history((h) => h.slice(0, -1));
+      set_active_move((m) => m - 1);
       set_turn(false);
       playPieceMove();
       set_chat((c) => {
@@ -248,6 +241,22 @@ const Play = () => {
       });
       return draw_rejected();
     });
+    return () => {
+      [
+        "connect",
+        "startGame",
+        "new move",
+        "chat",
+        "lobby chat",
+        "resign",
+        "takeback request",
+        "takeback accept",
+        "takeback reject",
+        "draw request",
+        "draw accept",
+        "draw reject",
+      ].forEach((event) => socket.off(event));
+    };
   }, []);
 
   const timeOut = (color) => {
@@ -282,7 +291,7 @@ const Play = () => {
   };
 
   const end_game = () => {
-    set_game_end();
+    set_game_end(true);
     set_game_dialog(true);
     if (user) {
       register_game(
@@ -316,14 +325,6 @@ const Play = () => {
       );
     }
   };
-
-  function safeGameMutate(modify) {
-    set_game((g) => {
-      const update = { ...g };
-      modify(update);
-      return update;
-    });
-  }
 
   const startGame = (mode) => {
     const color =
@@ -382,13 +383,10 @@ const Play = () => {
       socket.emit("takeback accept", {
         socketid: backup_data.socketid,
       });
-      safeGameMutate((game) => {
-        game.undo();
-        set_position(game.fen());
-      });
-      set_history((h) => h.splice(-1));
+      game.undo();
+      set_position(game.fen());
+      set_history((h) => h.slice(0, -1));
       set_active_move((m) => m - 1);
-      set_turn(!turn);
       set_turn(false);
       playPieceMove();
       set_chat((c) => {
@@ -456,17 +454,15 @@ const Play = () => {
       return "snapback";
     }
     let move = null;
-    safeGameMutate((game) => {
-      try {
-        move = game.move({
-          from: sourceSquare,
-          to: targetSquare,
-          promotion: "q", // always promote to a queen for example simplicity
-        });
-      } catch {
-        move = null;
-      }
-    });
+    try {
+      move = game.move({
+        from: sourceSquare,
+        to: targetSquare,
+        promotion: "q", // always promote to a queen for example simplicity
+      });
+    } catch {
+      move = null;
+    }
 
     if (move === null) {
       return "snapback";
@@ -512,17 +508,15 @@ const Play = () => {
 
   let onOpponentMove = (sourceSquare, targetSquare) => {
     let move = null;
-    safeGameMutate((game) => {
-      try {
-        move = game.move({
-          from: sourceSquare,
-          to: targetSquare,
-          promotion: "q", // always promote to a queen for example simplicity
-        });
-      } catch {
-        move = null;
-      }
-    });
+    try {
+      move = game.move({
+        from: sourceSquare,
+        to: targetSquare,
+        promotion: "q", // always promote to a queen for example simplicity
+      });
+    } catch {
+      move = null;
+    }
 
     if (move === null) {
       return "snapback";
@@ -702,7 +696,7 @@ const Play = () => {
       <Dialog
         header={
           (game_result === "1/2-1/2"
-            ? "You drawed "
+            ? "You drew "
             : (backup_data.color === "w" && game_result === "1-0") ||
               (backup_data.color === "b" && game_result === "0-1")
             ? "You won "
@@ -715,7 +709,7 @@ const Play = () => {
       >
         <p>
           {game_result === "1/2-1/2"
-            ? "You drawed!"
+            ? "You drew!"
             : (backup_data.color === "w" && game_result === "1-0") ||
               (backup_data.color === "b" && game_result === "0-1")
             ? "You won!"
@@ -735,12 +729,12 @@ const Play = () => {
           />
         </div>
         <div className="player opp">
-          <p className="opp name">
+          <div className="opp name">
             <Avatar icon="pi pi-user" shape="circle" />{" "}
             <span>
               {backup_data ? backup_data.username : "Anonymous"} (
               {backup_data
-                ? !game_end
+                ? !game_end || !user
                   ? backup_data[mode.toLowerCase()]
                   : ratingCalculate(
                       backup_data.rating,
@@ -756,7 +750,7 @@ const Play = () => {
                 : "1000"}
               )
             </span>
-          </p>
+          </div>
           <Clock
             color={backup_data ? (backup_data.color === "w" ? "b" : "w") : "b"}
             start={start && !game_end}
@@ -779,7 +773,7 @@ const Play = () => {
           />
         </div>
         <div className="player you">
-          <p className="you name">
+          <div className="you name">
             <Avatar icon="pi pi-user" shape="circle" /> <span>You</span>{" "}
             <span>
               {user
@@ -798,7 +792,7 @@ const Play = () => {
                     )})`
                 : "(1000)"}
             </span>
-          </p>
+          </div>
           <Clock
             color={backup_data ? backup_data.color : "w"}
             start={start && !game_end}

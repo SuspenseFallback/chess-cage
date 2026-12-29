@@ -3,6 +3,11 @@ import "../../css/views/Drills.css";
 import { useEffect, useState } from "react";
 
 import { Chessboard } from "react-chessboard";
+import {
+  DARK_SQUARE,
+  HIGHLIGHT,
+  LIGHT_SQUARE,
+} from "../../helpers/boardTheme";
 
 const ThePawnDrills = () => {
   const [index, set_index] = useState(0);
@@ -18,7 +23,7 @@ const ThePawnDrills = () => {
   const squareStyles = Object.fromEntries(
     highlight[index].map((square) => [
       square,
-      { backgroundColor: "rgba(220,20,60,0.6)" },
+      { backgroundColor: HIGHLIGHT },
     ])
   );
 
@@ -32,11 +37,13 @@ const ThePawnDrills = () => {
 
   return (
     <>
-      <div className="board">
+      <div className="drills-board">
         <Chessboard
           options={{
             position: fens[index],
             squareStyles,
+            lightSquareStyle: { backgroundColor: LIGHT_SQUARE },
+            darkSquareStyle: { backgroundColor: DARK_SQUARE },
             allowDragging: false,
             showAnimations: false,
           }}

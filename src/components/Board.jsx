@@ -1,12 +1,23 @@
 import "../css/components/Board.css";
 
-import { useEffect, useState } from "react";
-import { lightOrDark } from "../helpers/lightOrDark";
+import { useEffect, useRef, useState } from "react";
+import {
+  DARK_SQUARE,
+  HIGHLIGHT,
+  LIGHT_SQUARE,
+  MARK_ALT,
+  MARK_BAD,
+  MARK_GOOD,
+  SELECTED,
+} from "../helpers/boardTheme";
 import { throw_err, throw_warning } from "../helpers/throw_err";
 
-// import rough from "roughjs/bundled/rough.cjs";
 import { Chessboard } from "react-chessboard";
-import { squareToNum } from "../helpers/squareToNum";
+
+const toStyles = (squares = [], color) =>
+  Object.fromEntries(
+    squares.map((square) => [square, { backgroundColor: color }])
+  );
 
 const Board = ({
   color = throw_err(400, "Color is required"),
@@ -15,35 +26,27 @@ const Board = ({
     "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
   ),
   isInteractive = true,
-  darkSquareColor = "#9354ff",
-  lightSquareColor = "#ab7aff",
-  highlightColors = [
-    ["rgba(255, 0, 60, 0.6)", "rgba(200, 0, 60, 0.6)"],
-    ["rgba(0, 116, 255, 0.6)", "rgba(0, 116, 200, 0.6)"],
-    ["rgba(0, 245, 66, 0.6)", "rgba(0, 200, 66, 0.6)"],
-    ["rgba(255, 255, 0, 0.6)", "rgba(200, 200, 0, 0.6)"],
-    ["rgba(255, 180, 138, 0.6)", "rgba(255, 150, 138, 0.6)"],
-  ],
   highlightedSquares,
+  flash,
   onDrop = () => {},
   game,
   highlight = true,
 }) => {
-  const [keys, set_keys] = useState({
-    altKey: false,
-    ctrlKey: false,
-    shiftKey: false,
-  });
-  const [piece_square, set_piece_square] = useState("");
-  const [squareStyles, set_squareStyles] = useState({});
+  const keys = useRef({ altKey: false, shiftKey: false });
+  const [selected, set_selected] = useState("");
+  const [marks, set_marks] = useState({});
+  const [last_position, set_last_position] = useState(position);
+
+  // Selections and right-click marks never outlive the position they were made on
+  if (position !== last_position) {
+    set_last_position(position);
+    set_selected("");
+    set_marks({});
+  }
 
   useEffect(() => {
     const trackKeys = (e) => {
-      set_keys({
-        altKey: e.altKey,
-        ctrlKey: e.ctrlKey,
-        shiftKey: e.shiftKey,
-      });
+      keys.current = { altKey: e.altKey, shiftKey: e.shiftKey };
     };
 
     window.addEventListener("keydown", trackKeys);
@@ -54,88 +57,54 @@ const Board = ({
     };
   }, []);
 
-  useEffect(() => {
-    clearSquares();
-
-    if (highlightedSquares) {
-      highlightedSquares.forEach((square) => {
-        highlight_square(square);
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [highlightedSquares]);
-
-  const element_highlight = (square, idx) => {
-    const index = lightOrDark(squareToNum(square)) === "light" ? 0 : 1;
-    set_squareStyles((prev) => ({
-      ...prev,
-      [square]: { backgroundColor: highlightColors[idx][index] },
-    }));
+  const clearSquares = () => {
+    set_selected("");
+    set_marks({});
   };
 
-  const highlight_square = (square) => {
-    if (highlight) {
-      if (keys.altKey && keys.shiftKey) {
-        element_highlight(square, 3);
-      } else if (keys.shiftKey) {
-        element_highlight(square, 2);
-      } else if (keys.altKey) {
-        element_highlight(square, 1);
-      } else {
-        element_highlight(square, 0);
-      }
-    }
+  const markSquare = ({ square }) => {
+    if (!highlight) return;
+
+    const { altKey, shiftKey } = keys.current;
+    let mark = HIGHLIGHT;
+    if (altKey && shiftKey) mark = MARK_BAD;
+    else if (shiftKey) mark = MARK_GOOD;
+    else if (altKey) mark = MARK_ALT;
+
+    set_marks((prev) => ({ ...prev, [square]: { backgroundColor: mark } }));
+  };
+
+  const tryMove = (from, to) => {
+    if (!game || game.turn() !== color) return false;
+
+    const result = onDrop(from, to);
+    return result !== "snapback" && result !== false;
   };
 
   const onSquareClick = ({ square }) => {
-    clearSquares();
-    if (isInteractive) {
-      if (game.get(square) === piece_square) {
-        set_piece_square("");
-      } else if (game.get(square) && !piece_square) {
-        set_piece_square(square);
-        set_squareStyles((prev) => ({
-          ...prev,
-          [square]: {
-            backgroundColor:
-              highlightColors[4][game.get(square).color === "w" ? 0 : 1],
-          },
-        }));
-      } else if (game.get(square) && piece_square) {
-        set_piece_square(square);
-      } else if (!game.get(square) && piece_square) {
-        set_piece_square("");
-        onDrop(piece_square, square);
-      } else {
-        set_piece_square("");
-      }
-    }
-  };
+    set_marks({});
+    if (!isInteractive || !game) return;
 
-  const clearSquares = () => {
-    set_squareStyles({});
-  };
-
-  let dropPiece = ({ sourceSquare, targetSquare }) => {
-    if (!game) {
-      console.log("no game");
-      return false;
-    }
-    if (game.turn() === color) {
-      const result = onDrop(sourceSquare, targetSquare);
-      return result !== "snapback" && result !== false;
+    if (square === selected) {
+      set_selected("");
+    } else if (game.get(square)?.color === color) {
+      set_selected(square);
     } else {
-      console.log("not your turn");
-      return false;
+      set_selected("");
+      if (selected) tryMove(selected, square);
     }
   };
 
-  const lightSquareStyle = {
-    backgroundColor: lightSquareColor,
+  const dropPiece = ({ sourceSquare, targetSquare }) => {
+    clearSquares();
+    return tryMove(sourceSquare, targetSquare);
   };
 
-  const darkSquareStyle = {
-    backgroundColor: darkSquareColor,
+  const squareStyles = {
+    ...toStyles(highlightedSquares, HIGHLIGHT),
+    ...marks,
+    ...(selected && toStyles([selected], SELECTED)),
+    ...(flash && toStyles([flash.square], flash.color)),
   };
 
   return (
@@ -145,11 +114,11 @@ const Board = ({
           position,
           allowDragging: isInteractive,
           onPieceDrop: dropPiece,
-          onSquareRightClick: ({ square }) => highlight_square(square),
+          onSquareRightClick: markSquare,
           onSquareClick: onSquareClick,
           allowDrawingArrows: false,
-          lightSquareStyle,
-          darkSquareStyle,
+          lightSquareStyle: { backgroundColor: LIGHT_SQUARE },
+          darkSquareStyle: { backgroundColor: DARK_SQUARE },
           squareStyles,
           boardOrientation: color === "w" ? "white" : "black",
           showNotation: false,
